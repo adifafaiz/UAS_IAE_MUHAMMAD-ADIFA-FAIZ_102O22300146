@@ -1,0 +1,22 @@
+services:
+  pengaduan-service:
+    build: ./services/pengaduan-service
+    container_name: pengaduan-service
+    ports:
+      - "4001:4001"
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "4000:4000"
+    depends_on:
+      - pengaduan-service
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api-gateway
